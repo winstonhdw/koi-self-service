@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="matchaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8DB87C"/>
+      <stop offset="60%" stop-color="#679A52"/>
+      <stop offset="100%" stop-color="#4E7C3C"/>
+    </linearGradient>
+    <linearGradient id="pearlGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE072"/>
+      <stop offset="100%" stop-color="#D48806"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="188" rx="42" ry="7" fill="#4A2E18" opacity="0.12"/>
+  <rect x="73" y="10" width="14" height="60" rx="4" fill="#C98A4C" transform="rotate(-6 80 40)"/>
+  <path d="M40 65 L48 172 Q50 182 80 182 Q110 182 112 172 L120 65 Z" fill="url(#matchaGrad)"/>
+  <!-- Milk swirl -->
+  <path d="M42 90 Q65 110 80 95 Q100 80 118 100" stroke="#FFFFFF" stroke-width="6" opacity="0.6" fill="none" stroke-linecap="round"/>
+  <!-- Pearls -->
+  <circle cx="60" cy="165" r="7.5" fill="url(#pearlGold)"/>
+  <circle cx="75" cy="168" r="8" fill="url(#pearlGold)"/>
+  <circle cx="90" cy="166" r="7.5" fill="url(#pearlGold)"/>
+  <circle cx="102" cy="162" r="7" fill="url(#pearlGold)"/>
+  <circle cx="68" cy="153" r="7" fill="url(#pearlGold)"/>
+  <circle cx="83" cy="154" r="7.5" fill="url(#pearlGold)"/>
+  <ellipse cx="80" cy="55" rx="44" ry="7" fill="#FDFBF7" stroke="#E3D1BE" stroke-width="2"/>
+  <circle cx="80" cy="120" r="14" fill="rgba(255,255,255,0.85)" stroke="#684221" stroke-width="1"/>
+  <text x="80" y="124" font-family="'Nunito', sans-serif" font-weight="900" font-size="9" fill="#4A2E18" text-anchor="middle">KOI</text>
+</svg>

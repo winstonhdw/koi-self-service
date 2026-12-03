@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="teaMacc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A2810"/>
+      <stop offset="100%" stop-color="#2D1405"/>
+    </linearGradient>
+    <linearGradient id="creamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#FFF8EE"/>
+      <stop offset="100%" stop-color="#F2E3CF"/>
+    </linearGradient>
+    <filter id="maccShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#4A2E18" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <ellipse cx="80" cy="188" rx="42" ry="7" fill="#4A2E18" opacity="0.12"/>
+  <g filter="url(#maccShadow)">
+    <path d="M38 55 L48 172 Q50 182 80 182 Q110 182 112 172 L122 55 Z" fill="#FFF"/>
+    <!-- Black Tea Base -->
+    <path d="M42 90 L48 172 Q50 182 80 182 Q110 182 112 172 L118 90 Z" fill="url(#teaMacc)"/>
+    <!-- Macchiato Thick Cream Foam Top -->
+    <path d="M40 60 L42 95 Q60 102 80 96 Q100 90 118 95 L120 60 Z" fill="url(#creamGrad)"/>
+    <!-- Cream drips -->
+    <path d="M55 95 Q58 106 63 97 Q72 108 77 96 Q90 105 95 94 Q105 104 110 93" fill="none" stroke="#FFF7ED" stroke-width="4" stroke-linecap="round"/>
+    <!-- KOI Circle Emblem on Cup -->
+    <circle cx="80" cy="130" r="16" fill="rgba(255,255,255,0.85)" stroke="#684221" stroke-width="1.2"/>
+    <text x="80" y="133" font-family="'Nunito', sans-serif" font-weight="900" font-size="10" fill="#4A2E18" text-anchor="middle">KOI</text>
+    <text x="80" y="140" font-family="'Nunito', sans-serif" font-weight="600" font-size="5" fill="#7A502C" text-anchor="middle">Macchiato</text>
+    <!-- Special Lip Cutter Opener -->
+    <rect x="74" y="44" width="12" height="15" rx="3" fill="#D48806"/>
+    <ellipse cx="80" cy="55" rx="44" ry="7" fill="#FDFBF7" stroke="#E3D1BE" stroke-width="2"/>
+    <ellipse cx="80" cy="53" rx="41" ry="5.5" fill="#FFFFFF"/>
+  </g>
+  <circle cx="128" cy="80" r="3" fill="#F7C438"/>
+  <circle cx="36" cy="110" r="2" fill="#F7C438"/>
+</svg>

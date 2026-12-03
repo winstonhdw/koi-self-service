@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Canvas Tote Bag -->
+  <defs>
+    <filter id="toteSh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4A2E18" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <!-- Straps -->
+  <path d="M42 45 C42 18 50 18 50 45" fill="none" stroke="#D1B99F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M70 45 C70 18 78 18 78 45" fill="none" stroke="#D1B99F" stroke-width="6" stroke-linecap="round"/>
+  <!-- Bag Body -->
+  <g filter="url(#toteSh)">
+    <rect x="24" y="42" width="72" height="68" rx="8" fill="#FDF8F0" stroke="#E6D5C3" stroke-width="2"/>
+    <!-- Bottom gusset line -->
+    <path d="M26 96 L36 106 L84 106 L94 96" fill="none" stroke="#E6D5C3" stroke-width="1.5"/>
+    <!-- Cute Bear Face on Tote Bag -->
+    <!-- Ears -->
+    <circle cx="50" cy="65" r="5" fill="#C99863"/>
+    <circle cx="50" cy="65" r="2.5" fill="#E6B885"/>
+    <circle cx="70" cy="65" r="5" fill="#C99863"/>
+    <circle cx="70" cy="65" r="2.5" fill="#E6B885"/>
+    <!-- Head -->
+    <ellipse cx="60" cy="74" rx="14" ry="12" fill="#DDB07D"/>
+    <!-- Muzzle -->
+    <ellipse cx="60" cy="77" rx="7" ry="5.5" fill="#FFF2DE"/>
+    <!-- Nose & Mouth -->
+    <ellipse cx="60" cy="75.5" rx="2" ry="1.4" fill="#3D210F"/>
+    <path d="M58.5 78 Q60 80 61.5 78" fill="none" stroke="#3D210F" stroke-width="1" stroke-linecap="round"/>
+    <!-- Eyes -->
+    <circle cx="55" cy="73" r="1.5" fill="#2E170A"/>
+    <circle cx="65" cy="73" r="1.5" fill="#2E170A"/>
+    <!-- Cheeks -->
+    <ellipse cx="52" cy="76" rx="2" ry="1.2" fill="#FFAAA6" opacity="0.7"/>
+    <ellipse cx="68" cy="76" rx="2" ry="1.2" fill="#FFAAA6" opacity="0.7"/>
+    <!-- KOI text under bear -->
+    <text x="60" y="96" font-family="'Nunito', sans-serif" font-weight="900" font-size="7" fill="#684221" text-anchor="middle">KOI Thé</text>
+  </g>
+</svg>

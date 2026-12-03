@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <!-- Stainless Steel Tumbler -->
+  <defs>
+    <linearGradient id="tumbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2D1C3"/>
+      <stop offset="35%" stop-color="#FBF7F2"/>
+      <stop offset="70%" stop-color="#EDE2D8"/>
+      <stop offset="100%" stop-color="#D5C0AF"/>
+    </linearGradient>
+    <filter id="tumbSh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#4A2E18" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <ellipse cx="60" cy="108" rx="28" ry="4" fill="#4A2E18" opacity="0.15"/>
+  <g filter="url(#tumbSh)">
+    <!-- Lid -->
+    <rect x="42" y="16" width="36" height="12" rx="4" fill="#503422"/>
+    <rect x="48" y="11" width="24" height="7" rx="3.5" fill="#3A2213"/>
+    <!-- Metal Band -->
+    <rect x="40" y="27" width="40" height="5" rx="1" fill="#CBB6A4"/>
+    <!-- Tumbler Body -->
+    <path d="M40 32 L46 102 Q47 107 60 107 Q73 107 74 102 L80 32 Z" fill="url(#tumbGrad)" stroke="#BFA894" stroke-width="1.2"/>
+    <!-- Bear Laser Etched Graphic -->
+    <circle cx="60" cy="58" r="8" fill="#5A3A23" opacity="0.4"/>
+    <text x="60" y="74" font-family="'Nunito', sans-serif" font-weight="900" font-size="7" fill="#5A3A23" text-anchor="middle" letter-spacing="1">KOI THÉ</text>
+  </g>
+</svg>

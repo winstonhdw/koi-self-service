@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KOI Thé Kiosk" />
+  <meta name="theme-color" content="#FFF3E3" />
+  <link rel="apple-touch-icon" href="assets/image/koithe-logo.png" />
+  <title>KOI Thé — Self-Service Ordering Kiosk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/kiosk.css" />
+</head>
+<body>
+  <div class="kiosk-stage">
+    <div class="kiosk-shell" id="kiosk-shell" data-screen="welcome">
+      <!-- Live region for screen-reader and kiosk feedback -->
+      <div class="sr-only" id="kiosk-announcer" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Toast Notification Banner -->
+      <div class="kiosk-toast" id="kiosk-toast" role="status" aria-live="polite" hidden>
+        <span class="kiosk-toast-icon" id="kiosk-toast-icon" aria-hidden="true">✨</span>
+        <span class="kiosk-toast-text" id="kiosk-toast-text"></span>
+      </div>
+
+      <!-- =================================================================
+           SCREEN 01 — INDEX / SCAN TO CONNECT
+      ================================================================== -->
+      <section class="screen screen--welcome is-active" id="screen-welcome" aria-label="Welcome and Scan to Connect">
+        <!-- Cozy café striped awning -->
+        <div class="cafe-awning" aria-hidden="true">
+          <div class="cafe-awning-scallops"></div>
+        </div>
+
+        <!-- Decorative ambient café background elements -->
+        <div class="cafe-bg-decor" aria-hidden="true">
+          <span class="decor-sparkle decor-sparkle--1">✦</span>
+          <span class="decor-sparkle decor-sparkle--2">✧</span>
+          <span class="decor-sparkle decor-sparkle--3">✦</span>
+          <span class="decor-bubble decor-bubble--1"></span>
+          <span class="decor-bubble decor-bubble--2"></span>
+          <span class="decor-bubble decor-bubble--3"></span>
+        </div>
+
+        <!-- Top Brand Header -->
+        <header class="welcome-header">
+          <div class="brand-lockup brand-lockup--hero">
+            <img
+              src="assets/image/koithe-logo.png"
+              alt="KOI Thé Logo"
+              class="brand-logo-img"
+            />
+            <div class="brand-wordmark">
+              <span class="brand-title">KOI Thé</span>
+              <span class="brand-subtitle">📍 Cabang UPH Gedung B</span>
+            </div>
+          </div>
+          <div class="welcome-header-actions">
+            <button
+              type="button"
+              class="btn-sfx-toggle btn-bgm-toggle"
+              data-bgm-toggle
+              aria-pressed="true"
+              aria-label="Mute or unmute background music"
+              title="Background music on"
+            >
+              <span aria-hidden="true">🎵</span>
+            </button>
+            <button
+              type="button"
+              class="btn-sfx-toggle"
+              data-sfx-toggle
+              aria-pressed="true"
+              aria-label="Toggle sound effects"
+              title="Sound effects on"
+            >
+              <span aria-hidden="true">🔊</span>
+            </button>
+            <div class="kiosk-status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Ready to Order</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Welcome Speech Bubble & Bear Barista Behind Counter -->
+        <div class="welcome-hero">
+          <div class="speech-bubble speech-bubble--welcome">
+            <h1 class="welcome-heading">Hey friend, so happy to see you! 💛</h1>
+            <p class="welcome-lead">Long day or bright day, let’s share a sweet sip together.</p>
+            <p class="welcome-sub">Scan your KOI Thé App or enter your number so your little bear can keep you company.</p>
+          </div>
+
+          <div class="cafe-counter-scene">
+            <!-- Soft menu board silhouettes in café background -->
+            <div class="cafe-wall-boards" aria-hidden="true">
+              <div class="wall-board wall-board--left">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="wall-board wall-board--right">
+                <span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Animated Waving KOI Barista Bear (Ping-Pong Loop 1-2-3-4-5-4-3-2-1) -->
+            <div
+              class="barista-bear-wrap"
+              id="barista-wave-stage"
+              role="img"
+              aria-label="KOI Bear barista waving behind the café counter with a cup of bubble tea"
+            >
+              <img
+                src="assets/image/barista-wave-1-transparent.png"
+                alt=""
+                class="barista-wave-frame is-active"
+                data-wave-frame="1"
+              />
+              <img
+                src="assets/image/barista-wave-2-transparent.png"
+                alt=""
+                aria-hidden="true"
+                class="barista-wave-frame"
+                data-wave-frame="2"
+              />
+              <img
+                src="assets/image/barista-wave-3-transparent.png"
+                alt=""
+                aria-hidden="true"
+                class="barista-wave-frame"
+                data-wave-frame="3"
+              />
+              <img
+                src="assets/image/barista-wave-4-transparent.png"
+                alt=""
+                aria-hidden="true"
+                class="barista-wave-frame"
+                data-wave-frame="4"
+              />
+              <img
+                src="assets/image/barista-wave-5-transparent.png"
+                alt=""
+                aria-hidden="true"
+                class="barista-wave-frame"
+                data-wave-frame="5"
+              />
+            </div>
+
+            <!-- Illustrated wooden café counter foreground -->
+            <div class="cafe-counter" aria-hidden="true">
+              <div class="cafe-counter-top"></div>
+              <div class="cafe-counter-front">
+                <span class="counter-plaque">KOI Thé Cabang UPH Gedung B • Self-Service Kiosk • 08.00 – 20.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loyalty Connect Card (Scan App QR or Phone Number) -->
+        <div class="welcome-qr-section">
+          <div class="qr-card qr-card--tabbed">
+            <!-- Connection Mode Switcher -->
+            <div class="connect-mode-tabs" role="tablist" aria-label="Choose how to connect your loyalty account">
+              <button
+                type="button"
+                role="tab"
+                class="connect-mode-tab is-active"
+                id="tab-connect-qr"
+                aria-selected="true"
+                aria-controls="panel-connect-qr"
+                data-connect-tab="qr"
+              >
+                <span aria-hidden="true">📱</span>
+                <span>Scan KOI App</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="connect-mode-tab"
+                id="tab-connect-phone"
+                aria-selected="false"
+                aria-controls="panel-connect-phone"
+                data-connect-tab="phone"
+              >
+                <span aria-hidden="true">📞</span>
+                <span>Phone Number</span>
+              </button>
+            </div>
+
+            <!-- Panel A: QR Code Scan -->
+            <div class="connect-panel connect-panel--qr" id="panel-connect-qr" role="tabpanel" aria-labelledby="tab-connect-qr">
+              <button
+                type="button"
+                class="qr-code-trigger"
+                id="btn-qr-scan-box"
+                aria-label="Simulate scanning QR code with KOI Thé Loyalty App"
+              >
+                <div class="qr-frame" id="qr-matrix-container">
+                  <!-- Deterministic QR SVG rendered by qr-session.js -->
+                </div>
+                <div class="qr-center-badge" aria-hidden="true">
+                  <img src="assets/image/navigation-qr.png" alt="" />
+                </div>
+                <div class="qr-scan-beam" aria-hidden="true"></div>
+              </button>
+
+              <div class="qr-info">
+                <div class="qr-session-tag" id="qr-session-tag">UPH Gedung B • Kiosk #KT-0000</div>
+                <h2 class="qr-title">Scan with your KOI Thé App</h2>
+                <div class="qr-steps" aria-label="How to scan">
+                  <span class="qr-step"><strong>1</strong> Open App</span>
+                  <span class="qr-step-arrow" aria-hidden="true">→</span>
+                  <span class="qr-step"><strong>2</strong> Scan QR</span>
+                  <span class="qr-step-arrow" aria-hidden="true">→</span>
+                  <span class="qr-step"><strong>3</strong> Meet Bear</span>
+                </div>
+                <button type="button" class="btn btn--primary btn--qr-sim" id="btn-simulate-scan">
+                  <span class="btn-icon" aria-hidden="true">📱</span>
+                  <span>Simulate App Scan</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel B: Phone Number Entry (Keyboard + Touch Keypad) -->
+            <form class="connect-panel connect-panel--phone" id="panel-connect-phone" role="tabpanel" aria-labelledby="tab-connect-phone" hidden novalidate>
+              <div class="phone-form-row">
+                <div class="phone-input-shell" id="phone-input-shell">
+                  <span class="phone-prefix" aria-hidden="true">+62</span>
+                  <input
+                    type="tel"
+                    id="input-member-phone"
+                    class="phone-input"
+                    placeholder="812-3456-7890"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    maxlength="16"
+                    aria-label="KOI Thé Member Phone Number"
+                    aria-describedby="phone-input-error"
+                  />
+                  <button type="button" class="phone-clear-btn" id="btn-phone-clear-inline" aria-label="Clear phone number" hidden>
+                    ✕
+                  </button>
+                </div>
+                <button type="submit" class="btn btn--primary btn--phone-connect" id="btn-phone-connect">
+                  <span>Connect</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <p class="phone-error-msg" id="phone-input-error" role="alert" hidden></p>
+
+              <!-- Compact Touch-Friendly Kiosk Numpad -->
+              <div class="kiosk-numpad" id="kiosk-numpad" aria-label="Touchscreen number pad">
+                <button type="button" class="numpad-key" data-numpad="1">1</button>
+                <button type="button" class="numpad-key" data-numpad="2">2</button>
+                <button type="button" class="numpad-key" data-numpad="3">3</button>
+                <button type="button" class="numpad-key" data-numpad="4">4</button>
+                <button type="button" class="numpad-key" data-numpad="5">5</button>
+                <button type="button" class="numpad-key numpad-key--action" data-numpad="back" aria-label="Backspace">⌫</button>
+                <button type="button" class="numpad-key" data-numpad="6">6</button>
+                <button type="button" class="numpad-key" data-numpad="7">7</button>
+                <button type="button" class="numpad-key" data-numpad="8">8</button>
+                <button type="button" class="numpad-key" data-numpad="9">9</button>
+                <button type="button" class="numpad-key" data-numpad="0">0</button>
+                <button type="button" class="numpad-key numpad-key--action" data-numpad="clear">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="welcome-footer-cta">
+            <button type="button" class="btn btn--secondary btn--full btn--lg" id="btn-continue-guest">
+              <span>Continue Without Connecting</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulated QR Connection State Overlay -->
+        <div class="kiosk-overlay" id="qr-connect-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="qr-overlay-title">
+          <div class="overlay-card overlay-card--connect">
+            <div class="connect-state connect-state--loading" id="connect-state-loading">
+              <div class="connect-spinner-ring">
+                <img src="assets/image/navigation-qr.png" alt="" class="connect-qr-icon" />
+              </div>
+              <h2 class="overlay-title" id="qr-overlay-title">Connecting to KOI Thé App...</h2>
+              <p class="overlay-desc">Syncing your bear companion &amp; Golden Bubble Pearls</p>
+            </div>
+
+            <div class="connect-state connect-state--success" id="connect-state-success" hidden>
+              <div class="connect-badge">✓ Bear connected!</div>
+              <div class="connect-bear-stage">
+                <span class="connect-sparkle s1" aria-hidden="true">✦</span>
+                <span class="connect-sparkle s2" aria-hidden="true">✦</span>
+                <span class="connect-sparkle s3" aria-hidden="true">✧</span>
+                <img
+                  src="assets/image/anastasia-profile.png"
+                  alt="Anastasia's connected KOI Bear companion"
+                  class="connect-bear-img"
+                  id="connect-bear-img"
+                />
+              </div>
+              <div class="connect-greeting-block">
+                <p class="connect-greeting-kicker">Welcome back,</p>
+                <h2 class="connect-member-name" id="connect-welcome-name">Anastasia!</h2>
+                <p class="overlay-desc connect-member-sub" id="connect-member-meta">
+                  <strong>Mochi</strong> is here with you! Let’s pick a drink together.
+                </p>
+              </div>
+              <div class="pearl-pill pearl-pill--lg">
+                <img src="assets/image/golden-bubble-icon.png" alt="" class="pearl-pill-img" />
+                <span id="connect-pearl-count">120 Golden Bubble Pearls</span>
+              </div>
+              <button type="button" class="btn btn--primary btn--full btn--lg" id="btn-proceed-mood">
+                <span>Meet Mochi &amp; Choose Mood</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 02 — MOOD-BASED DRINK RECOMMENDATION
+      ================================================================== -->
+      <section class="screen screen--mood" id="screen-mood" aria-label="Mood-Based Drink Recommendation" hidden>
+        <header class="kiosk-topbar">
+          <div class="brand-lockup brand-lockup--compact">
+            <img src="assets/image/koithe-logo.png" alt="KOI Thé Logo" class="brand-logo-img" />
+            <span class="brand-title">KOI Thé</span>
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              class="btn-sfx-toggle btn-bgm-toggle"
+              data-bgm-toggle
+              aria-pressed="true"
+              aria-label="Mute or unmute background music"
+              title="Background music on"
+            >
+              <span aria-hidden="true">🎵</span>
+            </button>
+            <button
+              type="button"
+              class="btn-sfx-toggle"
+              data-sfx-toggle
+              aria-pressed="true"
+              aria-label="Toggle sound effects"
+              title="Sound effects on"
+            >
+              <span aria-hidden="true">🔊</span>
+            </button>
+            <div class="bear-chip" id="mood-bear-chip">
+              <img src="assets/image/bear-teen-tight.png" alt="" class="bear-chip-avatar" />
+              <div class="bear-chip-meta">
+                <span class="bear-chip-name" id="mood-bear-name">Mochi</span>
+                <span class="bear-chip-pearls">
+                  <img src="assets/image/golden-bubble-icon.png" alt="" />
+                  <span id="mood-bear-pearls">120</span>
+                </span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--ghost-pill" id="btn-skip-to-order">
+              <span>Skip to Order</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="screen-scroll mood-scroll">
+          <!-- Bear Companion Conversational Header -->
+          <div class="mood-companion-card">
+            <div class="mood-bear-spotlight">
+              <span class="spotlight-sparkle sp1" aria-hidden="true">✦</span>
+              <span class="spotlight-sparkle sp2" aria-hidden="true">✧</span>
+              <img
+                src="assets/image/bear-teen-tight.png"
+                alt="Connected KOI Bear companion"
+                class="mood-bear-img"
+                id="mood-companion-img"
+              />
+            </div>
+            <div class="mood-dialogue">
+              <span class="mood-dialogue-tag" id="mood-dialogue-tag">Mochi asks</span>
+              <h1 class="mood-question" id="mood-question">How are you feeling today?</h1>
+              <p class="mood-subcopy" id="mood-subcopy">
+                Tap a mood below and I’ll recommend the perfect KOI Thé cup for you!
+              </p>
+            </div>
+          </div>
+
+          <!-- Mood Selector Grid (State A) -->
+          <div class="mood-selector-view" id="mood-selector-view">
+            <div class="mood-grid" id="mood-grid" role="list" aria-label="Select your mood">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Mood Recommendations List (State B) -->
+          <div class="mood-results-view" id="mood-results-view" hidden>
+            <div class="mood-results-bar">
+              <button type="button" class="btn btn--chip-back" id="btn-change-mood">
+                <span aria-hidden="true">←</span>
+                <span>Change Mood</span>
+              </button>
+              <div class="selected-mood-pill" id="selected-mood-pill">Mood: Happy</div>
+            </div>
+
+            <!-- Quick Mood Switcher Strip -->
+            <div class="mood-quick-strip" id="mood-quick-strip" aria-label="Switch mood">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="recommendation-list" id="recommendation-list">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="mood-explore-footer">
+              <button type="button" class="btn btn--secondary btn--full" id="btn-mood-explore-menu">
+                <span>Explore Full KOI Thé Menu</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Persistent Bottom Bar on Mood Screen -->
+        <footer class="sticky-bottom-bar" id="mood-bottom-bar">
+          <button type="button" class="btn btn--outline-warm" id="btn-skip-to-order-bottom">
+            Skip to Order
+          </button>
+          <button type="button" class="btn btn--cart-bar" id="btn-mood-view-cart" hidden>
+            <span class="cart-bar-badge" id="mood-cart-count">0</span>
+            <span class="cart-bar-label">View Cart</span>
+            <span class="cart-bar-total" id="mood-cart-total">Rp 0</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 03 — MAIN MENU / ORDERING
+      ================================================================== -->
+      <section class="screen screen--menu" id="screen-menu" aria-label="Main Ordering Menu" hidden>
+        <header class="kiosk-topbar">
+          <div class="brand-lockup brand-lockup--compact">
+            <img src="assets/image/koithe-logo.png" alt="KOI Thé Logo" class="brand-logo-img" />
+            <div class="brand-wordmark">
+              <span class="brand-title">KOI Thé</span>
+              <span class="brand-subtitle">Menu</span>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              class="btn-sfx-toggle btn-bgm-toggle"
+              data-bgm-toggle
+              aria-pressed="true"
+              aria-label="Mute or unmute background music"
+              title="Background music on"
+            >
+              <span aria-hidden="true">🎵</span>
+            </button>
+            <button
+              type="button"
+              class="btn-sfx-toggle"
+              data-sfx-toggle
+              aria-pressed="true"
+              aria-label="Toggle sound effects"
+              title="Sound effects on"
+            >
+              <span aria-hidden="true">🔊</span>
+            </button>
+            <!-- Connected Bear Chip OR Guest Connect Trigger -->
+            <button type="button" class="bear-chip bear-chip--interactive" id="menu-bear-indicator" title="Ask your bear for mood picks">
+              <!-- Populated by app.js -->
+            </button>
+
+            <button type="button" class="cart-icon-pill" id="menu-topbar-cart" aria-label="Open cart">
+              <span class="cart-pill-icon" aria-hidden="true">🧋</span>
+              <span class="cart-pill-count" id="menu-topbar-cart-count">0</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Order Progress Indicator -->
+        <nav class="progress-stepper" aria-label="Order progress">
+          <div class="step-item is-active">
+            <span class="step-num">1</span>
+            <span class="step-label">Menu</span>
+          </div>
+          <span class="step-line" aria-hidden="true"></span>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <span class="step-label">Cart</span>
+          </div>
+          <span class="step-line" aria-hidden="true"></span>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <span class="step-label">Pay</span>
+          </div>
+        </nav>
+
+        <!-- Companion Mood Shortcut Banner -->
+        <div class="menu-companion-strip" id="menu-companion-strip">
+          <!-- Populated dynamically based on loyalty state -->
+        </div>
+
+        <!-- Category Navigation Tabs -->
+        <div class="category-bar" role="tablist" aria-label="Drink categories" id="category-tabs">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Scrollable Drink Grid -->
+        <div class="screen-scroll menu-scroll">
+          <div class="menu-section-head">
+            <h1 class="menu-category-heading" id="menu-category-heading">All Drinks</h1>
+            <span class="menu-count-badge" id="menu-count-badge">12 drinks</span>
+          </div>
+
+          <div class="drink-grid" id="drink-grid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Cart Summary Bar -->
+        <footer class="sticky-bottom-bar sticky-bottom-bar--menu">
+          <button type="button" class="btn btn--cart-checkout" id="btn-menu-open-cart">
+            <div class="cart-checkout-left">
+              <span class="cart-bar-badge" id="menu-cart-count">0</span>
+              <div class="cart-checkout-copy">
+                <span class="cart-checkout-title" id="menu-cart-title">Your Cup Holder</span>
+                <span class="cart-checkout-sub" id="menu-cart-sub">Tap any drink to customize</span>
+              </div>
+            </div>
+            <div class="cart-checkout-right">
+              <span class="cart-bar-total" id="menu-cart-total">Rp 0</span>
+              <span class="cart-checkout-cta" id="menu-cart-cta">View Cart →</span>
+            </div>
+          </button>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 05 — CART
+      ================================================================== -->
+      <section class="screen screen--cart" id="screen-cart" aria-label="Order Cart Review" hidden>
+        <header class="kiosk-topbar">
+          <button type="button" class="btn btn--back-pill" id="btn-cart-back">
+            <span aria-hidden="true">←</span>
+            <span>Menu</span>
+          </button>
+
+          <h1 class="topbar-page-title">Your Order</h1>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              class="btn-sfx-toggle btn-bgm-toggle"
+              data-bgm-toggle
+              aria-pressed="true"
+              aria-label="Mute or unmute background music"
+              title="Background music on"
+            >
+              <span aria-hidden="true">🎵</span>
+            </button>
+            <div class="bear-chip bear-chip--mini" id="cart-bear-indicator">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </header>
+
+        <!-- Order Progress Indicator -->
+        <nav class="progress-stepper" aria-label="Order progress">
+          <div class="step-item is-done">
+            <span class="step-num">✓</span>
+            <span class="step-label">Menu</span>
+          </div>
+          <span class="step-line is-done" aria-hidden="true"></span>
+          <div class="step-item is-active">
+            <span class="step-num">2</span>
+            <span class="step-label">Cart</span>
+          </div>
+          <span class="step-line" aria-hidden="true"></span>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <span class="step-label">Pay</span>
+          </div>
+        </nav>
+
+        <div class="screen-scroll cart-scroll">
+          <!-- Empty Cart State -->
+          <div class="empty-cart-state" id="cart-empty-state" hidden>
+            <img src="assets/image/bear-toddler-tight.png" alt="KOI Bear waiting for your drink order" class="empty-cart-bear" />
+            <h2>Your cup holder is empty!</h2>
+            <p>Add a freshly brewed KOI Thé drink to get started.</p>
+            <button type="button" class="btn btn--primary btn--lg" id="btn-empty-browse">
+              Browse Drinks
+            </button>
+          </div>
+
+          <!-- Cart Items List -->
+          <div class="cart-items-list" id="cart-items-list">
+            <!-- Populated by app.js -->
+          </div>
+
+          <!-- Loyalty Golden Bubble Pearls Preview Banner -->
+          <div class="loyalty-preview-card" id="cart-loyalty-preview">
+            <img src="assets/image/golden-bubble-icon.png" alt="Golden Bubble Pearl" class="loyalty-preview-icon" />
+            <div class="loyalty-preview-copy">
+              <strong id="cart-loyalty-title">Earn +20 Golden Bubble Pearls!</strong>
+              <span id="cart-loyalty-sub">Complete this order to collect your golden boba reward.</span>
+            </div>
+          </div>
+
+          <!-- Order Summary Card -->
+          <div class="summary-card" id="cart-summary-card">
+            <h2 class="summary-title">Order Summary</h2>
+            <div class="summary-row">
+              <span id="cart-summary-items-label">Items (0)</span>
+              <span id="cart-summary-subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Service &amp; Tax</span>
+              <span class="summary-muted">Included</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row summary-row--total">
+              <span>Total</span>
+              <span id="cart-summary-total">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="sticky-bottom-bar sticky-bottom-bar--split">
+          <button type="button" class="btn btn--secondary btn--lg" id="btn-add-more-drinks">
+            Add More Drinks
+          </button>
+          <button type="button" class="btn btn--primary btn--lg" id="btn-cart-checkout">
+            <span>Checkout</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 06 — PAYMENT
+      ================================================================== -->
+      <section class="screen screen--payment" id="screen-payment" aria-label="Payment Selection" hidden>
+        <header class="kiosk-topbar">
+          <button type="button" class="btn btn--back-pill" id="btn-payment-back">
+            <span aria-hidden="true">←</span>
+            <span>Cart</span>
+          </button>
+
+          <h1 class="topbar-page-title">Payment</h1>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              class="btn-sfx-toggle btn-bgm-toggle"
+              data-bgm-toggle
+              aria-pressed="true"
+              aria-label="Mute or unmute background music"
+              title="Background music on"
+            >
+              <span aria-hidden="true">🎵</span>
+            </button>
+            <div class="brand-lockup brand-lockup--tiny">
+              <img src="assets/image/koithe-logo.png" alt="KOI Thé" class="brand-logo-img" />
+            </div>
+          </div>
+        </header>
+
+        <!-- Order Progress Indicator -->
+        <nav class="progress-stepper" aria-label="Order progress">
+          <div class="step-item is-done">
+            <span class="step-num">✓</span>
+            <span class="step-label">Menu</span>
+          </div>
+          <span class="step-line is-done" aria-hidden="true"></span>
+          <div class="step-item is-done">
+            <span class="step-num">✓</span>
+            <span class="step-label">Cart</span>
+          </div>
+          <span class="step-line is-done" aria-hidden="true"></span>
+          <div class="step-item is-active">
+            <span class="step-num">3</span>
+            <span class="step-label">Pay</span>
+          </div>
+        </nav>
+
+        <div class="screen-scroll payment-scroll">
+          <!-- Compact Order Summary -->
+          <div class="payment-summary-card">
+            <div class="payment-summary-header">
+              <div>
+                <span class="payment-summary-kicker">Total Amount Due</span>
+                <div class="payment-total-amount" id="payment-total-amount">Rp 0</div>
+              </div>
+              <div class="payment-reward-pill">
+                <img src="assets/image/golden-bubble-icon.png" alt="" />
+                <span id="payment-reward-pearls">+0 Pearls</span>
+              </div>
+            </div>
+            <div class="payment-items-preview" id="payment-items-preview">
+              <!-- Compact item lines rendered by app.js -->
+            </div>
+          </div>
+
+          <!-- Payment Method Selection -->
+          <div class="payment-methods-section">
+            <h2 class="section-heading">Choose Payment Method</h2>
+            <div class="payment-method-grid" id="payment-method-grid" role="radiogroup" aria-label="Payment method">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Dynamic Instruction Card -->
+          <div class="payment-hint-box" id="payment-hint-box">
+            <span class="payment-hint-icon" aria-hidden="true">💡</span>
+            <p id="payment-hint-text">Select a payment method to continue.</p>
+          </div>
+        </div>
+
+        <footer class="sticky-bottom-bar">
+          <button type="button" class="btn btn--primary btn--full btn--xl" id="btn-pay-now">
+            <span id="btn-pay-now-label">Pay Now</span>
+          </button>
+        </footer>
+
+        <!-- Simulated Payment Processing Overlay -->
+        <div class="kiosk-overlay" id="payment-processing-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pay-proc-title">
+          <div class="overlay-card overlay-card--processing">
+            <div class="processing-ring">
+              <div class="processing-arc" aria-hidden="true"></div>
+              <img
+                src="assets/image/bear-adult-tight.png"
+                alt="KOI Bear processing payment"
+                class="processing-bear-img"
+                id="processing-bear-img"
+              />
+            </div>
+            <span class="processing-method-tag" id="processing-method-tag">QRIS</span>
+            <h2 class="overlay-title" id="pay-proc-title">Processing Payment...</h2>
+            <p class="overlay-desc" id="pay-proc-desc">Confirming your QRIS payment...</p>
+            <div class="processing-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 07 — PAYMENT SUCCESS & GOLDEN BUBBLE PEARLS
+      ================================================================== -->
+      <section class="screen screen--success" id="screen-success" aria-label="Order Complete and Golden Bubble Pearls Earned" hidden>
+        <!-- Celebratory Floating Golden Bubbles Layer -->
+        <div class="celebration-bubbles" id="celebration-bubbles" aria-hidden="true"></div>
+
+        <div class="screen-scroll success-scroll">
+          <div class="success-top-brand">
+            <img src="assets/image/koithe-logo.png" alt="KOI Thé Logo" class="brand-logo-img brand-logo-img--sm" />
+            <span class="success-status-pill">✓ Order Confirmed • Being Prepared</span>
+            <button
+              type="button"
+              class="btn-sfx-toggle btn-bgm-toggle"
+              data-bgm-toggle
+              aria-pressed="true"
+              aria-label="Mute or unmute background music"
+              title="Background music on"
+            >
+              <span aria-hidden="true">🎵</span>
+            </button>
+          </div>
+
+          <!-- Celebratory Copy -->
+          <div class="success-headline-block">
+            <h1 class="success-title">Yay! Your order is complete!</h1>
+            <p class="success-pearl-headline">
+              You earned <strong id="success-earned-headline">+0 Golden Bubble Pearls!</strong>
+            </p>
+          </div>
+
+          <!-- Golden Bubble Currency + Bear Hero Celebration -->
+          <div class="success-hero-stage">
+            <div class="golden-glow-aura" aria-hidden="true"></div>
+            <span class="celebrate-sparkle cs1" aria-hidden="true">✦</span>
+            <span class="celebrate-sparkle cs2" aria-hidden="true">✧</span>
+            <span class="celebrate-sparkle cs3" aria-hidden="true">✦</span>
+            <span class="celebrate-sparkle cs4" aria-hidden="true">✧</span>
+
+            <div class="success-visual-pair">
+              <div class="golden-currency-wrap">
+                <img
+                  src="assets/image/golden-bubble-icon.png"
+                  alt="Golden Bubble Pearls Currency"
+                  class="golden-currency-img"
+                />
+                <span class="earned-float-badge" id="success-earned-badge">+0</span>
+              </div>
+              <img
+                src="assets/image/bear-adult-tight.png"
+                alt="KOI Bear celebrating your order"
+                class="success-bear-img"
+                id="success-bear-img"
+              />
+            </div>
+          </div>
+
+          <!-- Loyalty Account Reward Card (Connected vs Guest) -->
+          <div class="success-loyalty-card" id="success-loyalty-card">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <!-- Order Number & Pickup Receipt Card -->
+          <div class="order-ticket-card">
+            <div class="ticket-number-block">
+              <span class="ticket-kicker">Your Order Number</span>
+              <div class="ticket-number" id="success-order-number">#KOI-482</div>
+            </div>
+            <div class="ticket-divider" aria-hidden="true"></div>
+            <div class="ticket-meta-grid">
+              <div class="ticket-meta-item">
+                <span class="ticket-meta-label">Status</span>
+                <strong class="ticket-meta-val ticket-meta-val--green">Preparing at Bar</strong>
+              </div>
+              <div class="ticket-meta-item">
+                <span class="ticket-meta-label">Paid via</span>
+                <strong class="ticket-meta-val" id="success-payment-method">QRIS</strong>
+              </div>
+              <div class="ticket-meta-item">
+                <span class="ticket-meta-label">Items</span>
+                <strong class="ticket-meta-val" id="success-item-count">2 Cups</strong>
+              </div>
+              <div class="ticket-meta-item">
+                <span class="ticket-meta-label">Total Paid</span>
+                <strong class="ticket-meta-val" id="success-total-paid">Rp 56.000</strong>
+              </div>
+            </div>
+            <p class="ticket-pickup-note">Please listen for your number and collect your drinks at the KOI Thé UPH Gedung B Bar Counter.</p>
+          </div>
+        </div>
+
+        <footer class="sticky-bottom-bar">
+          <button type="button" class="btn btn--primary btn--full btn--xl" id="btn-start-new-order">
+            <span>Start New Order</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 04 — DRINK CUSTOMIZATION MODAL (<dialog>)
+      ================================================================== -->
+      <dialog class="kiosk-dialog" id="customization-dialog" aria-labelledby="custom-drink-name">
+        <div class="dialog-sheet">
+          <header class="dialog-header">
+            <div class="dialog-drink-hero">
+              <div class="dialog-drink-thumb" id="custom-drink-thumb-bg">
+                <img src="" alt="" id="custom-drink-img" />
+              </div>
+              <div class="dialog-drink-meta">
+                <span class="dialog-drink-tag" id="custom-drink-tag" hidden>Best Seller</span>
+                <h2 class="dialog-drink-name" id="custom-drink-name">Drink Name</h2>
+                <p class="dialog-drink-desc" id="custom-drink-desc">Drink description</p>
+                <div class="dialog-base-price" id="custom-base-price">Base: Rp 28.000</div>
+              </div>
+            </div>
+            <button type="button" class="btn-icon-close" id="btn-close-dialog" aria-label="Close customization">
+              ✕
+            </button>
+          </header>
+
+          <div class="dialog-body" id="customization-body">
+            <!-- 1. Size -->
+            <fieldset class="custom-group">
+              <legend class="custom-legend">
+                <span>1. Size</span>
+                <span class="legend-req">Required</span>
+              </legend>
+              <div class="option-grid option-grid--2" id="custom-size-options"></div>
+            </fieldset>
+
+            <!-- 2. Sugar Level -->
+            <fieldset class="custom-group">
+              <legend class="custom-legend">
+                <span>2. Sugar Level</span>
+                <span class="legend-req">Required</span>
+              </legend>
+              <div class="option-grid option-grid--5" id="custom-sugar-options"></div>
+            </fieldset>
+
+            <!-- 3. Ice Level -->
+            <fieldset class="custom-group">
+              <legend class="custom-legend">
+                <span>3. Ice Level</span>
+                <span class="legend-req">Required</span>
+              </legend>
+              <div class="option-grid option-grid--3" id="custom-ice-options"></div>
+            </fieldset>
+
+            <!-- 4. Toppings -->
+            <fieldset class="custom-group">
+              <legend class="custom-legend">
+                <span>4. Toppings</span>
+                <span class="legend-opt">Optional • Multi-select</span>
+              </legend>
+              <div class="topping-grid" id="custom-topping-options"></div>
+            </fieldset>
+          </div>
+
+          <footer class="dialog-footer">
+            <div class="qty-stepper qty-stepper--lg" aria-label="Drink quantity">
+              <button type="button" class="qty-btn" id="btn-custom-qty-dec" aria-label="Decrease quantity">−</button>
+              <span class="qty-value" id="custom-qty-value">1</span>
+              <button type="button" class="qty-btn" id="btn-custom-qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--dialog-submit" id="btn-custom-submit">
+              <span id="custom-submit-label">Add to Cart</span>
+              <span class="btn-price-pill" id="custom-submit-price">Rp 28.000</span>
+            </button>
+          </footer>
+        </div>
+      </dialog>
+    </div>
+  </div>
+
+  <audio id="koi-bgm-audio" src="assets/mp3/koi-bgm.mp3" loop preload="auto" playsinline></audio>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/qr-session.js"></script>
+  <script src="assets/js/sfx.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

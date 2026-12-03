@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="fruitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB347"/>
+      <stop offset="60%" stop-color="#FF8C00"/>
+      <stop offset="100%" stop-color="#E06A00"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="188" rx="42" ry="7" fill="#4A2E18" opacity="0.12"/>
+  <!-- Green Straw -->
+  <rect x="73" y="10" width="14" height="60" rx="4" fill="#388E3C" transform="rotate(-8 80 40)"/>
+  <!-- Cup -->
+  <path d="M40 65 L48 172 Q50 182 80 182 Q110 182 112 172 L120 65 Q80 70 40 65 Z" fill="url(#fruitGrad)"/>
+  <!-- Orange / Lemon Slice inside -->
+  <circle cx="68" cy="110" r="18" fill="#FFE082" stroke="#FF9800" stroke-width="2.5"/>
+  <circle cx="68" cy="110" r="14" fill="#FFF8E1" stroke="#FFB74D" stroke-dasharray="3,2"/>
+  <!-- Passion fruit seeds -->
+  <circle cx="85" cy="140" r="3.5" fill="#2E1B0E"/>
+  <circle cx="62" cy="155" r="3" fill="#2E1B0E"/>
+  <circle cx="98" cy="150" r="3.2" fill="#2E1B0E"/>
+  <circle cx="80" cy="165" r="3" fill="#2E1B0E"/>
+  <!-- Cup Rim -->
+  <ellipse cx="80" cy="55" rx="44" ry="7" fill="#FDFBF7" stroke="#E3D1BE" stroke-width="2"/>
+  <!-- KOI Emblem -->
+  <circle cx="80" cy="100" r="14" fill="rgba(255,255,255,0.85)" stroke="#684221" stroke-width="1"/>
+  <text x="80" y="104" font-family="'Nunito', sans-serif" font-weight="900" font-size="9" fill="#4A2E18" text-anchor="middle">KOI</text>
+</svg>

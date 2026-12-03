@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="milkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F2E6D8"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="188" rx="42" ry="7" fill="#4A2E18" opacity="0.12"/>
+  <rect x="73" y="10" width="14" height="60" rx="4" fill="#6D4C30" transform="rotate(-8 80 40)"/>
+  <!-- Fresh Milk Base -->
+  <path d="M40 65 L48 172 Q50 182 80 182 Q110 182 112 172 L120 65 Z" fill="url(#milkGrad)"/>
+  <!-- Brown Sugar Tiger Stripes running down cup -->
+  <path d="M48 170 Q45 140 50 120 Q54 100 50 85 L56 85 Q60 105 57 125 Q54 145 60 170 Z" fill="#44210D"/>
+  <path d="M70 174 Q68 135 73 110 Q76 95 72 80 L77 80 Q80 100 78 120 Q75 145 78 174 Z" fill="#381806"/>
+  <path d="M92 172 Q88 140 93 115 Q97 95 91 80 L96 80 Q102 100 98 120 Q95 145 98 172 Z" fill="#44210D"/>
+  <path d="M106 170 Q104 140 109 110 L113 110 Q109 135 111 170 Z" fill="#381806"/>
+  <!-- Dark Boba Pearls -->
+  <circle cx="56" cy="165" r="7.5" fill="#241105"/>
+  <circle cx="70" cy="168" r="8" fill="#241105"/>
+  <circle cx="85" cy="168" r="8.2" fill="#241105"/>
+  <circle cx="100" cy="165" r="7.8" fill="#241105"/>
+  <circle cx="63" cy="155" r="7.5" fill="#331A0B"/>
+  <circle cx="78" cy="156" r="8" fill="#331A0B"/>
+  <circle cx="93" cy="155" r="7.5" fill="#331A0B"/>
+  <ellipse cx="80" cy="55" rx="44" ry="7" fill="#FDFBF7" stroke="#E3D1BE" stroke-width="2"/>
+  <circle cx="80" cy="115" r="14" fill="rgba(255,255,255,0.88)" stroke="#684221" stroke-width="1"/>
+  <text x="80" y="119" font-family="'Nunito', sans-serif" font-weight="900" font-size="9" fill="#4A2E18" text-anchor="middle">KOI</text>
+</svg>

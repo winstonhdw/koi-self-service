@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="strawGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF7597"/>
+      <stop offset="100%" stop-color="#E93E6B"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="188" rx="42" ry="7" fill="#4A2E18" opacity="0.12"/>
+  <rect x="73" y="10" width="14" height="60" rx="4" fill="#FF4F79" transform="rotate(-6 80 40)"/>
+  <!-- Pink Strawberry Tea Base -->
+  <path d="M40 90 L48 172 Q50 182 80 182 Q110 182 112 172 L120 90 Z" fill="url(#strawGrad)"/>
+  <!-- Velvet Cream Macchiato on Top -->
+  <path d="M40 60 L40 95 Q60 102 80 96 Q100 90 120 95 L120 60 Z" fill="#FFFBF5"/>
+  <!-- Strawberry slices in tea -->
+  <path d="M60 120 Q70 115 75 125 Q80 135 68 140 Q55 135 60 120 Z" fill="#D32F2F" opacity="0.8"/>
+  <circle cx="85" cy="150" r="5" fill="#FFE072"/>
+  <circle cx="98" cy="135" r="4.5" fill="#FFE072"/>
+  <circle cx="72" cy="160" r="5" fill="#FFE072"/>
+  <ellipse cx="80" cy="55" rx="44" ry="7" fill="#FDFBF7" stroke="#E3D1BE" stroke-width="2"/>
+  <circle cx="80" cy="125" r="14" fill="rgba(255,255,255,0.85)" stroke="#684221" stroke-width="1"/>
+  <text x="80" y="129" font-family="'Nunito', sans-serif" font-weight="900" font-size="9" fill="#4A2E18" text-anchor="middle">KOI</text>
+</svg>
